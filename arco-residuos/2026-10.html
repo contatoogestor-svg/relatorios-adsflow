@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório Arco Resíduos - Outubro/2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;color:#0f172a;background:#f1f5f9;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#0f172a 100%)}
+.hero-bg{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23334155' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");opacity:0.5}
+.hero-content{position:relative;max-width:900px;margin:0 auto;padding:32px 20px 24px;text-align:center}
+.hero-logos{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px}
+.logo-af{height:28px;filter:brightness(0) invert(1);opacity:0.9}
+.logo-af-text{font-size:18px;font-weight:900;color:#fff;letter-spacing:-0.5px}
+.logo-divider{width:1px;height:28px;background:rgba(255,255,255,0.3)}
+.logo-cl{height:32px;filter:brightness(0) invert(1)}
+.logo-cl-pill{filter:none;background:rgba(255,255,255,0.92);border-radius:6px;padding:3px 10px;object-fit:contain}
+.hero-title{font-size:20px;font-weight:700;color:#fff;letter-spacing:-0.3px;margin-bottom:4px}
+.hero-subtitle{font-size:14px;color:rgba(255,255,255,0.7);font-weight:400}
+.hero-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}
+.hero-badge{background:rgba(59,130,246,0.2);color:#60a5fa;padding:4px 16px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(59,130,246,0.4)}
+.hero-period{color:rgba(255,255,255,0.5);font-size:13px}
+.btn-download{margin-top:24px;display:inline-flex;align-items:center;gap:8px;padding:10px 24px;background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;font-family:"Inter",sans-serif;cursor:pointer;transition:all 0.2s;box-shadow:0 2px 8px rgba(37,99,235,0.3)}
+.btn-download:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(37,99,235,0.4)}
+.main{max-width:900px;margin:0 auto;padding:0 20px 40px}
+section.sec{background:#fff;border-radius:16px;margin-top:24px;box-shadow:0 1px 3px rgba(0,0,0,0.04),0 1px 2px rgba(0,0,0,0.06);border:1px solid #e2e8f0;overflow:hidden}
+.sec-head{display:flex;align-items:center;gap:12px;padding:20px 28px;border-bottom:1px solid #f1f5f9}
+.sec-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+.sec-icon.blue{background:linear-gradient(135deg,#3b82f6,#2563eb)}
+.sec-icon.purple{background:linear-gradient(135deg,#8b5cf6,#7c3aed)}
+.sec-icon.sky{background:linear-gradient(135deg,#0ea5e9,#0284c7)}
+.sec-icon.green{background:linear-gradient(135deg,#10b981,#059669)}
+.sec-icon.amber{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.sec-icon.rose{background:linear-gradient(135deg,#f43f5e,#e11d48)}
+.sec-icon.slate{background:linear-gradient(135deg,#64748b,#475569)}
+.sec-title{font-size:16px;font-weight:700;color:#0f172a;letter-spacing:-0.3px}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#f1f5f9;padding:1px}
+.kpi{background:#fff;padding:24px 24px 20px}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.kpi-name{font-size:12px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:0.5px}
+.kpi-dot{width:8px;height:8px;border-radius:50%}
+.kpi-num{font-size:30px;font-weight:800;color:#0f172a;letter-spacing:-1px;line-height:1}
+.kpi-bottom{display:flex;align-items:center;gap:8px;margin-top:10px}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700}
+.badge-up{background:#dcfce7;color:#16a34a}
+.badge-down{background:#fee2e2;color:#dc2626}
+.badge-neutral{background:#f1f5f9;color:#64748b}
+.badge svg{width:10px;height:10px}
+.funnel{padding:32px 40px;display:flex;flex-direction:column;align-items:center}
+.funnel-level{width:100%;text-align:center;color:#fff;position:relative;display:flex;align-items:center;justify-content:center;padding:22px 0}
+.fl-inner{display:flex;align-items:baseline;gap:16px;position:relative;z-index:1}
+.fl-label{font-size:13px;font-weight:500;opacity:0.9;text-transform:uppercase;letter-spacing:0.5px}
+.fl-value{font-size:28px;font-weight:800;letter-spacing:-0.5px}
+.fl-1{width:100%;background:linear-gradient(135deg,#1e40af,#3b82f6);clip-path:polygon(0 0,100% 0,94% 100%,6% 100%);border-radius:12px 12px 0 0}
+.fl-2{width:82%;background:linear-gradient(135deg,#0369a1,#0ea5e9);clip-path:polygon(4% 0,96% 0,90% 100%,10% 100%)}
+.fl-3{width:60%;background:linear-gradient(135deg,#047857,#10b981);clip-path:polygon(6% 0,94% 0,82% 100%,18% 100%);border-radius:0 0 12px 12px}
+.funnel-arrow{display:flex;align-items:center;justify-content:center;height:28px;position:relative;z-index:2}
+.funnel-rate{font-size:12px;font-weight:700;color:#64748b;background:#f8fafc;padding:2px 14px;border-radius:20px;border:1px solid #e2e8f0}
+.split-layout{display:grid;grid-template-columns:280px 1fr;gap:0;border-top:1px solid #f1f5f9}
+.split-chart{padding:24px;display:flex;align-items:center;justify-content:center;border-right:1px solid #f1f5f9}
+.split-table{overflow-x:auto}
+.chart-wrap{padding:24px 28px;position:relative;width:100%}
+.table-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.5px;text-align:left;padding:12px 16px;border-bottom:2px solid #e2e8f0;background:#f8fafc;white-space:nowrap}
+.tbl td{font-size:13px;padding:11px 16px;border-bottom:1px solid #f1f5f9;color:#334155;white-space:nowrap}
+.tbl tbody tr:hover td{background:#f8fafc}
+.tbl .td-label{font-weight:600;color:#0f172a}
+.match-badge{display:inline-block;padding:1px 8px;border-radius:4px;font-size:11px;font-weight:600;background:#f1f5f9;color:#64748b}
+.card-info{padding:24px 28px}
+.card-info p{font-size:14px;color:#475569;line-height:1.7;margin-bottom:12px}
+.link-ext{color:#3b82f6;font-weight:600;font-size:14px;text-decoration:none;transition:color 0.2s}
+.link-ext:hover{color:#2563eb;text-decoration:underline}
+.resultados-wrap{padding:28px}
+.res-bloco{margin-bottom:24px}
+.res-bloco:last-child{margin-bottom:0}
+.res-header{font-size:14px;font-weight:700;color:#0f172a;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #e2e8f0;letter-spacing:-0.2px}
+.res-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.res-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:20px;text-align:center;transition:transform 0.15s,box-shadow 0.15s}
+.res-card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.06)}
+.res-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.res-label{font-size:11px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.res-value{font-size:22px;font-weight:800;letter-spacing:-0.5px;line-height:1}
+.conclusao{padding:28px 28px 32px}
+.conclusao h4{font-size:16px;font-weight:700;color:#0f172a;margin:28px 0 10px;padding-bottom:8px;border-bottom:2px solid #3b82f6;display:inline-block}
+.conclusao h4:first-child{margin-top:0}
+.conclusao p{font-size:14px;line-height:1.85;color:#334155;margin-bottom:10px}
+.conclusao ul{margin:10px 0 14px 24px}
+.conclusao li{font-size:14px;color:#334155;padding:3px 0;line-height:1.8}
+.conclusao strong{color:#0f172a;font-weight:700}
+.footer{max-width:900px;margin:0 auto;padding:0 20px 40px}
+.footer-inner{text-align:center;padding:24px 0;border-top:1px solid #e2e8f0}
+.footer-brand{font-size:13px;font-weight:800;color:#0f172a;letter-spacing:-0.2px}
+.footer-meta{font-size:11px;color:#94a3b8;margin-top:4px}
+@media print{
+  body{background:#fff}
+  .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .main{padding:0;max-width:100%}
+  section.sec{box-shadow:none;border:1px solid #e2e8f0;margin-top:16px;page-break-inside:avoid}
+  .btn-download{display:none}
+  canvas{display:none !important}
+  .print-img{display:block !important;width:100%}
+  .funnel-level{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sec-icon{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .badge{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .kpi-dot{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media(max-width:768px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .split-layout{grid-template-columns:1fr}
+  .hero-content{padding:32px 24px}
+  .hero-title{font-size:22px}
+  .fl-value{font-size:20px}
+  .fl-label{font-size:11px;letter-spacing:0}
+  .fl-inner{gap:8px}
+  .funnel{padding:24px 16px}
+  .funnel-level{padding:16px 0}
+  .fl-3{width:75%}
+  .res-cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-logos">
+      <img src="data:image/svg+xml;base64,PHN2ZyBkYXRhLXYtNDIzYmY5YWU9IiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNTAxIDkwIiBjbGFzcz0iaWNvbkxlZnQiPjwhLS0tLT48IS0tLS0+PCEtLS0tPjxnIGRhdGEtdi00MjNiZjlhZT0iIiBpZD0iYjkwYjVlNWItYjk4Ny00ZTNjLWE0MGEtOGUyNDlmYTcxNmVmIiBmaWxsPSJibGFjayIgdHJhbnNmb3JtPSJtYXRyaXgoNS43MDM0MjE4MDUwNTUxOTksMCwwLDUuNzAzNDIxODA1MDU1MTk5LDExMS4xNDA2NzIyOTM1MjM5NSwtMy4wMjI4MTUwNjI0MzMxMDM2KSI+PHBhdGggZD0iTTguMzIgMTMuNTVMNy41NSAxMS42NUwzLjQwIDExLjY1TDIuNjMgMTMuNTVMLTAuMjAgMTMuNTVMNC4xMyAzLjc1TDYuODYgMy43NUwxMS4yMCAxMy41NUw4LjMyIDEzLjU1Wk00LjIxIDkuNjBMNi43MyA5LjYwTDUuNDcgNi40N0w0LjIxIDkuNjBaTTE3LjE5IDMuMTZMMTkuODUgMy4xNkwxOS44NSAxMy41NUwxNy4zMiAxMy41NUwxNy4zMiAxMi44MFExNi41OCAxMy42OCAxNS4wOSAxMy42OEwxNS4wOSAxMy42OFExNC4wNiAxMy42OCAxMy4yMCAxMy4yMFExMi4zNSAxMi43MSAxMS44NSAxMS44MlExMS4zNSAxMC45MiAxMS4zNSA5Ljc0TDExLjM1IDkuNzRRMTEuMzUgOC41NyAxMS44NSA3LjY4UTEyLjM1IDYuNzkgMTMuMjAgNi4zMVExNC4wNiA1Ljg0IDE1LjA5IDUuODRMMTUuMDkgNS44NFExNi40NSA1Ljg0IDE3LjE5IDYuNjJMMTcuMTkgNi42MkwxNy4xOSAzLjE2Wk0xNS42NSAxMS41NlExNi4zNCAxMS41NiAxNi43OSAxMS4wOFExNy4yMyAxMC42MCAxNy4yMyA5Ljc0TDE3LjIzIDkuNzRRMTcuMjMgOC45MCAxNi43OSA4LjQzUTE2LjM1IDcuOTUgMTUuNjUgNy45NUwxNS42NSA3Ljk1UTE0Ljk1IDcuOTUgMTQuNTAgOC40M1ExNC4wNiA4LjkwIDE0LjA2IDkuNzRMMTQuMDYgOS43NFExNC4wNiAxMC42MCAxNC41MCAxMS4wOFExNC45NSAxMS41NiAxNS42NSAxMS41NkwxNS42NSAxMS41NlpNMjQuMzIgMTMuNjhRMjMuMzcgMTMuNjggMjIuNDQgMTMuNDZRMjEuNTIgMTMuMjQgMjAuOTYgMTIuODlMMjAuOTYgMTIuODlMMjEuNzYgMTEuMDdRMjIuMjcgMTEuNDAgMjIuOTkgMTEuNThRMjMuNzAgMTEuNzcgMjQuNDAgMTEuNzdMMjQuNDAgMTEuNzdRMjUuMDUgMTEuNzcgMjUuMzIgMTEuNjRRMjUuNTkgMTEuNTEgMjUuNTkgMTEuMjZMMjUuNTkgMTEuMjZRMjUuNTkgMTEuMDAgMjUuMjYgMTAuOTBRMjQuOTMgMTAuNzkgMjQuMjIgMTAuNzBMMjQuMjIgMTAuNzBRMjMuMzEgMTAuNTggMjIuNjcgMTAuNDBRMjIuMDQgMTAuMjIgMjEuNTcgOS43M1EyMS4xMSA5LjI0IDIxLjExIDguMzZMMjEuMTEgOC4zNlEyMS4xMSA3LjYzIDIxLjU1IDcuMDZRMjEuOTggNi41MCAyMi44MSA2LjE3UTIzLjY1IDUuODQgMjQuODEgNS44NEwyNC44MSA1Ljg0UTI1LjYzIDUuODQgMjYuNDUgNi4wMVEyNy4yNiA2LjE3IDI3LjgwIDYuNDhMMjcuODAgNi40OEwyNy4wMSA4LjI5UTI2LjAwIDcuNzMgMjQuODIgNy43M0wyNC44MiA3LjczUTI0LjE5IDcuNzMgMjMuOTAgNy44N1EyMy42MCA4LjAyIDIzLjYwIDguMjZMMjMuNjAgOC4yNlEyMy42MCA4LjUzIDIzLjkzIDguNjNRMjQuMjUgOC43NCAyNC45OSA4Ljg1TDI0Ljk5IDguODVRMjUuOTMgOC45OSAyNi41NCA5LjE3UTI3LjE2IDkuMzUgMjcuNjEgOS44M1EyOC4wNyAxMC4zMiAyOC4wNyAxMS4xOUwyOC4wNyAxMS4xOVEyOC4wNyAxMS45MCAyNy42NCAxMi40N1EyNy4yMCAxMy4wMyAyNi4zNiAxMy4zNlEyNS41MSAxMy42OCAyNC4zMiAxMy42OEwyNC4zMiAxMy42OFpNNDEuMTAgNS44OUwzNi4xOSA1Ljg5TDM2LjE5IDguMDVMNDAuNTIgOC4wNUw0MC41MiAxMC4xOUwzNi4xOSAxMC4xOUwzNi4xOSAxMy41NUwzMy40MiAxMy41NUwzMy40MiAzLjc1TDQxLjEwIDMuNzVMNDEuMTAgNS44OVpNNDIuMjggMTMuNTVMNDIuMjggMy4xNkw0NC45NCAzLjE2TDQ0Ljk0IDEzLjU1TDQyLjI4IDEzLjU1Wk01MC40NyAxMy42OFE0OS4yNSAxMy42OCA0OC4yNyAxMy4xN1E0Ny4yOSAxMi42NyA0Ni43NCAxMS43N1E0Ni4xOSAxMC44OCA0Ni4xOSA5Ljc0TDQ2LjE5IDkuNzRRNDYuMTkgOC42MiA0Ni43NCA3LjczUTQ3LjI5IDYuODMgNDguMjcgNi4zM1E0OS4yNCA1Ljg0IDUwLjQ3IDUuODRMNTAuNDcgNS44NFE1MS43MCA1Ljg0IDUyLjY4IDYuMzNRNTMuNjYgNi44MyA1NC4yMSA3LjcyUTU0Ljc1IDguNjEgNTQuNzUgOS43NEw1NC43NSA5Ljc0UTU0Ljc1IDEwLjg4IDU0LjIxIDExLjc3UTUzLjY2IDEyLjY3IDUyLjY4IDEzLjE3UTUxLjcwIDEzLjY4IDUwLjQ3IDEzLjY4TDUwLjQ3IDEzLjY4Wk01MC40NyAxMS41NlE1MS4xNyAxMS41NiA1MS42MiAxMS4wOFE1Mi4wNyAxMC42MCA1Mi4wNyA5Ljc0TDUyLjA3IDkuNzRRNTIuMDcgOC45MCA1MS42MiA4LjQzUTUxLjE3IDcuOTUgNTAuNDcgNy45NUw1MC40NyA3Ljk1UTQ5Ljc3IDcuOTUgNDkuMzIgOC40M1E0OC44NyA4LjkwIDQ4Ljg3IDkuNzRMNDguODcgOS43NFE0OC44NyAxMC42MCA0OS4zMiAxMS4wOFE0OS43NyAxMS41NiA1MC40NyAxMS41Nkw1MC40NyAxMS41NlpNNjYuMDEgNS45Nkw2OC4zNSA1Ljk2TDY1LjY1IDEzLjU1TDYzLjA3IDEzLjU1TDYxLjY0IDkuNDJMNjAuMTYgMTMuNTVMNTcuNTggMTMuNTVMNTQuODggNS45Nkw1Ny40MCA1Ljk2TDU4Ljk1IDEwLjU2TDYwLjU2IDUuOTZMNjIuODMgNS45Nkw2NC40MCAxMC42MEw2Ni4wMSA1Ljk2WiI+PC9wYXRoPjwvZz48IS0tLS0+PGcgZGF0YS12LTQyM2JmOWFlPSIiIGlkPSJlNzhkM2M0ZC00NDkwLTQ5NzMtYjIwNy1kYTk3ZDI3NDExYTgiIHRyYW5zZm9ybT0ibWF0cml4KDIuODEyNSwwLDAsMi44MTI1LDAsMCkiIHN0cm9rZT0ibm9uZSIgZmlsbD0iYmxhY2siPjxwYXRoIGQ9Ik0wIDMyaDMyVjBIMHYzMnpNMiAyaDIuOTgxTDE2LjAxIDIxLjEwMyAyNy4wNCAySDMwdjI4SDJWMnoiPjwvcGF0aD48L2c+PCEtLS0tPjwvc3ZnPg==" alt="ADS FLOW" class="logo-af">
+      <span class="logo-divider"></span>
+      <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI0IiBoZWlnaHQ9IjUyIiB2aWV3Qm94PSIwIDAgMTI0IDUyIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfMTk2XzE4MCkiPgo8cGF0aCBkPSJNMTA4LjkzMiAyMy40MDgxQzEwOC4zMDQgMjMuNDA4MSAxMDcuNjY4IDIzLjE4MDYgMTA3LjE4NyAyMi43MDk0QzgyLjI4MDUgLTEuMjUxMjYgNDEuNzY4NCAtMS4yMzUwMSAxNi44Nzg3IDIyLjc1QzE1LjkxNjEgMjMuNjc2MiAxNC4zNDk3IDIzLjY3NjIgMTMuMzg3MSAyMi43NUMxMi40MjQ1IDIxLjgyMzcgMTIuNDI0NSAyMC4zMjA2IDEzLjM4NzEgMTkuMzg2MkM0MC4yMDIxIC02LjQ1MTI2IDgzLjgzODcgLTYuNDY3NTEgMTEwLjY3OCAxOS4zNTM3QzExMS42NDEgMjAuMjggMTExLjY0MSAyMS43ODMxIDExMC42NzggMjIuNzE3NUMxMTAuMTk3IDIzLjE4MDYgMTA5LjU2OSAyMy40MDgxIDEwOC45MzIgMjMuNDA4MVoiIGZpbGw9IiNFOTU2NTUiLz4KPHBhdGggZD0iTTg2LjE3MTggNDUuMjY0NEM4Ni4xMzEgNDUuMjMxOSA4NS45ODQyIDQ1LjEzNDQgODUuODEyOSA0NS4wMDQ0Qzg1LjQ1MzkgNDQuNzUyNSA4NC45NDgxIDQ0LjM4NjkgODQuODE3NiA0NC4yODk0Qzg0LjA1ODkgNDMuNzEyNSA4My4xMjg5IDQzLjgxODEgODIuNTA4OSA0NC41NTc1QzgyLjQ2IDQ0LjYxNDQgODIuMzIxMyA0NC43NTI1IDgyLjIwNzEgNDQuODY2MkM4Mi4xMDEgNDQuOTggODEuOTk1IDQ1LjA3NzUgODEuOTQ2IDQ1LjEzNDRDODEuNjkzMSA0NS40MTA2IDgxLjM5OTUgNDUuNjYyNSA4MS4wODk1IDQ1Ljg5QzgwLjY0MDggNDYuMjA2OSA4MC4xMzUgNDYuNDc1IDc5LjU4ODQgNDYuNjdDNzguNjY2NiA0Ny4wMTEyIDc3LjY3MTMgNDcuMTMzMSA3Ni42MzUzIDQ3LjAyNzVDNzYuMTUzOSA0Ni45Nzg3IDc1LjY4MDggNDYuODg5NCA3NS4yNDAzIDQ2Ljc0MzFDNzQuNTMwNSA0Ni41MjM3IDczLjg3NzkgNDYuMTk4NyA3My4yOTg3IDQ1Ljc3NjJDNzMuMTY4MSA0NS42ODY5IDczLjA0NTggNDUuNTg5NCA3Mi45MjM0IDQ1LjQ4MzdDNzIuMTk3NCA0NC44ODI1IDcxLjYxIDQ0LjEyNjkgNzEuMTc3NiA0My4yNDk0QzcwLjc2MTYgNDIuNDA0NCA3MC41MjUgNDEuNDUzNyA3MC40NzYgNDAuNDM4MUM3MC40NTk3IDQwLjEyOTQgNzAuNDU5NyAzOS44MTI1IDcwLjQ3NiAzOS40OTU2QzcwLjUxNjggMzguNzk2OSA3MC42MzkyIDM4LjEzMDYgNzAuODQzMSAzNy41MjEyQzcxLjAzMDggMzYuOTQ0NCA3MS4yOTE4IDM2LjQwODEgNzEuNjAxOCAzNS45Mjg4QzcxLjc3MzEgMzUuNjY4NyA3MS45NTI2IDM1LjQxNjkgNzIuMTU2NiAzNS4xODk0QzcyLjcxMTMgMzQuNTQ3NSA3My4zODg0IDM0LjAyNzUgNzQuMTYzNCAzMy42NDU2Qzc0LjkzMDMgMzMuMjYzNyA3NS43OTUgMzMuMDQ0NCA3Ni43MTY4IDMyLjk4NzVDNzcuMDU5NSAzMi45NjMxIDc3LjQxMDIgMzIuOTcxMiA3Ny43NjEgMzIuOTk1NkM3OC40OTUyIDMzLjA1MjUgNzkuMTg4NyAzMy4yMTUgNzkuODMzMSAzMy40OTEzQzgwLjA4NiAzMy41OTY5IDgwLjMzODkgMzMuNzI2OSA4MC41Njc0IDMzLjg2NUM4MS4xNTQ3IDM0LjIxNDQgODEuODgwOCAzNC42OTM3IDgyLjMyMTMgMzUuMjU0NEM4Mi41ODI0IDM1LjU4NzUgODMuMzY1NSAzNi41ODY5IDg0LjY0NjMgMzUuODhDODQuNjc4OSAzNS44NjM3IDg0LjcxMTYgMzUuODM5NCA4NC43NDQyIDM1LjgxNUw4Ni4xOCAzNC43OTEyQzg2LjE5NjMgMzQuNzc1IDg2LjIxMjYgMzQuNzY2OSA4Ni4yMjg5IDM0Ljc1MDZDODYuODczNCAzNC4yMjI1IDg2Ljk4NzYgMzMuMzQ1IDg2LjUwNjMgMzIuNjcwNkM4NS41MTEgMzEuMjczMSA4NC4zMzYzIDMwLjI1NzUgODIuODEwOCAyOS40Njk0QzgxLjE3OTIgMjguNjI0NCA3OS4zMTkyIDI4LjIwMTkgNzcuMjc5NyAyOC4yMDE5Qzc1LjI4MSAyOC4yMDE5IDczLjQzNzQgMjguNjA4MSA3MS43OTc2IDI5LjQxMjVDNzAuMjMxMyAzMC4xODQ0IDY4Ljg2ODkgMzEuMzEzOCA2Ny43NTEzIDMyLjc2ODFDNjYuOTUxOCAzMy44MDgxIDY2LjM0ODEgMzQuOTEzMSA2NS45NTY2IDM2LjA0MjVDNjUuNTMyNCAzNy4yNzc1IDY1LjMyMDMgMzguNTkzNyA2NS4zMjAzIDM5Ljk2NjlDNjUuMzIwMyA0MS44ODQ0IDY1LjczNjMgNDMuNjYzNyA2Ni41NTIxIDQ1LjI3MjVDNjcuMzE4OSA0Ni43ODM3IDY4LjQ2MSA0OC4xMjQ0IDY5Ljk0NTggNDkuMjc4MUM3MS4wMzg5IDUwLjEyMzEgNzIuMTIzOSA1MC43MzI1IDczLjI3NDIgNTEuMTQ2OUM3NC41Mzg3IDUxLjYwMTkgNzUuOTAxIDUxLjgyOTQgNzcuMzI4NyA1MS44Mjk0Qzc4LjIxNzkgNTEuODI5NCA3OS4wOTA4IDUxLjczMTkgNzkuOTMxIDUxLjU0NUM4MC43NTUgNTEuMzU4MSA4MS41NDYzIDUxLjA5ODEgODIuMjY0MiA1MC43NTY5QzgzLjAwNjYgNTAuNDA3NSA4My45NTI5IDQ5LjgzMDYgODQuNTMyMSA0OS4zODM3Qzg1LjM4ODcgNDguNzE3NSA4Ni4wMDg3IDQ4LjEwODEgODYuNDgxOCA0Ny40NTgxQzg3LjAwMzkgNDYuNzEwNiA4Ni44ODE2IDQ1Ljc4NDQgODYuMTcxOCA0NS4yNjQ0WiIgZmlsbD0iIzNGNDk1MCIvPgo8cGF0aCBkPSJNMTEyLjE2MyAzMi45NzEzQzExMi45MjIgMzIuOTcxMyAxMTMuNjM5IDMzLjEwMTIgMTE0LjMwOCAzMy4zNTMxQzExNC45NTMgMzMuNTk2OSAxMTUuNTczIDMzLjk2MjUgMTE2LjIwOSAzNC40NjYyQzExNy4wNDkgMzUuMTMyNSAxMTcuNzAyIDM1LjkyMDYgMTE4LjE0MyAzNi44MTQ0QzExOC42MTYgMzcuNzY1IDExOC44NTIgMzguODM3NSAxMTguODUyIDQwLjAwNzVDMTE4Ljg1MiA0MS4xOTM4IDExOC42MTYgNDIuMjc0NCAxMTguMTQzIDQzLjIyNUMxMTcuNjc4IDQ0LjE2NzUgMTE3LjAzMyA0NC45NTU2IDExNi4yMjYgNDUuNTczMUMxMTYuMjA5IDQ1LjU4MTMgMTE2LjIwMSA0NS41ODk0IDExNi4xODUgNDUuNjA1NkMxMTUuNjMgNDYuMDc2OSAxMTUuMDAyIDQ2LjQ0MjUgMTE0LjMxNyA0Ni42OTQ0QzExMi45NjIgNDcuMTk4MSAxMTEuMzIzIDQ3LjE5ODEgMTA5Ljk3NyA0Ni42OTQ0QzEwOS4zNCA0Ni40NTg4IDEwOC43MjggNDYuMTAxMyAxMDguMSA0NS42MDU2QzEwNy4yNjggNDQuOTM5NCAxMDYuNjE2IDQ0LjE1OTQgMTA2LjE3NSA0My4yNjU2QzEwNS43MDIgNDIuMzE1IDEwNS40NjUgNDEuMjQyNSAxMDUuNDY1IDQwLjA3MjVDMTA1LjQ2NSAzOC45MTg4IDEwNS43MDIgMzcuODQ2MyAxMDYuMTY3IDM2Ljg4NzVMMTA2LjE5MSAzNi44MzA2QzEwNi42NCAzNS45Mjg4IDEwNy4yNzYgMzUuMTU2OSAxMDguMTI1IDM0LjQ3NDRDMTA4Ljc1MyAzMy45NzA2IDEwOS4zNjUgMzMuNjA1IDExMC4wMDEgMzMuMzYxM0MxMTAuNjcgMzMuMTAxMyAxMTEuMzk2IDMyLjk3MTMgMTEyLjE2MyAzMi45NzEzWk0xMjIuNzg0IDM0Ljc2NjlDMTIyLjAyNiAzMy4yNjM4IDEyMC44OTIgMzEuOTIzMSAxMTkuNDMyIDMwLjc4NTZDMTE4LjM0NyAyOS45NDg3IDExNy4yNzggMjkuMzM5NCAxMTYuMTUyIDI4LjkyNUMxMTQuOTEyIDI4LjQ3IDExMy41NjYgMjguMjM0NCAxMTIuMTYzIDI4LjIzNDRDMTEwLjc2IDI4LjIzNDQgMTA5LjQxNCAyOC40NyAxMDguMTY2IDI4LjkyNUMxMDcuMDMyIDI5LjMzOTQgMTA1Ljk2MyAyOS45NDg4IDEwNC44ODYgMzAuNzkzOEMxMDMuNDI2IDMxLjkzMTMgMTAyLjMwOCAzMy4yNzE5IDEwMS41NDkgMzQuNzc1QzEwMC43NDIgMzYuMzc1NiAxMDAuMzM0IDM4LjEzODggMTAwLjMzNCA0MC4wMzE5QzEwMC4zMzQgNDEuOTA4OCAxMDAuNzQyIDQzLjY3MTkgMTAxLjU0MSA0NS4yNjQ0QzEwMi4yOTIgNDYuNzY3NSAxMDMuNDE4IDQ4LjEwODEgMTA0Ljg3OCA0OS4yNDU2QzEwNS45NTUgNTAuMDkwNiAxMDcuMDMyIDUwLjcgMTA4LjE1NyA1MS4xMTQ0QzEwOS40MDYgNTEuNTY5NCAxMTAuNzYgNTEuODA1IDExMi4xODcgNTEuODA1QzExMy41OTEgNTEuODA1IDExNC45MzcgNTEuNTY5NCAxMTYuMTg1IDUxLjExNDRDMTE3LjMxMSA1MC43IDExOC4zODcgNTAuMDkwNiAxMTkuNDY0IDQ5LjI0NTZDMTIwLjkyNCA0OC4xMDgxIDEyMi4wNDIgNDYuNzY3NSAxMjIuODAxIDQ1LjI2NDRDMTIzLjYwOCA0My42NjM4IDEyNC4wMTYgNDEuOTAwNiAxMjQuMDE2IDQwLjAyMzdDMTI0IDM4LjEzMDYgMTIzLjU5MiAzNi4zNjc1IDEyMi43ODQgMzQuNzY2OVoiIGZpbGw9IiMzRjQ5NTAiLz4KPHBhdGggZD0iTTE1LjE5IDQxLjgxMTNWNDQuMzEzOEMxNS4xOSA0NC4zNzA2IDE1LjE2NTUgNDQuNTczOCAxNC44MzkyIDQ0Ljk4ODFDMTQuMzA4OSA0NS43MDMxIDEzLjUwOTUgNDYuMjk2MyAxMi40NTcxIDQ2Ljc1MTNDMTEuMzYzOSA0Ny4yMzA2IDEwLjE0MDMgNDcuNDY2MyA4LjgxODY4IDQ3LjQ3NDRDOC4yNjM5NSA0Ny40NzQ0IDcuNzQxODQgNDcuMzg1IDcuMjY4NjggNDcuMjA2M0M2Ljc5NTUzIDQ3LjAyNzUgNi4zODc2MyA0Ni43OTE5IDYuMDQ1IDQ2LjQ5MTNDNS43MjY4NCA0Ni4yMDY5IDUuNDczOTUgNDUuODY1NiA1LjI5NDQ3IDQ1LjQ2NzVDNS4xMTUgNDUuMDY5NCA1LjAxNzExIDQ0LjYzMDYgNS4wMTcxMSA0NC4xNjc1QzUuMDE3MTEgNDMuNzUzMSA1LjEwNjg0IDQzLjQxMTkgNS4zMTA3OSA0My4wNzg4QzUuNTIyODkgNDIuNzI5NCA1LjgzMjg5IDQyLjQyMDYgNi4yNDg5NSA0Mi4xNjA2QzYuNzIyMTEgNDEuODYgNy4zMTc2MyA0MS42MTYzIDguMDExMDUgNDEuNDQ1NkM4LjczNzEgNDEuMjU4OCA5LjU2MTA1IDQxLjE2OTQgMTAuNDY2NiA0MS4xNjk0QzExLjQ5NDUgNDEuMTY5NCAxMi40OTc5IDQxLjI1MDYgMTMuNDQ0MiA0MS40MTMxQzE0LjAzOTcgNDEuNTEwNiAxNC42MjcxIDQxLjY0ODggMTUuMTkgNDEuODExM1pNMjAuMjk2OCA0Ni45MjE5VjM3LjU3ODFDMjAuMjk2OCAzNC43MSAxOS40MTU4IDMyLjM5NDQgMTcuNjc4MiAzMC43MDQ0QzE1Ljg1MDggMjguOTI1IDEzLjQxMTYgMjcuOTkwNiAxMC42Mjk3IDI3Ljk5MDZDOC4yMzk0NyAyNy45OTA2IDUuOTA2MzIgMjguNTQzMSAzLjUwNzg5IDI5LjY3MjVDMi43NzM2OCAzMC4wMTM4IDIuNDYzNjggMzAuODU4OCAyLjc5ODE2IDMxLjU5ODFMMy40MjYzMiAzMi45Nzk0QzMuNTk3NjMgMzMuMzYxMyAzLjkzMjExIDMzLjY2MTkgNC4zNCAzMy43OTE5QzQuNzIzNDIgMzMuOTIxOSA1LjE0NzYzIDMzLjg4OTQgNS41MzEwNSAzMy43MTA2QzcuOTYyMTEgMzIuNjA1NiA5LjkyODE2IDMyLjUxNjMgMTAuNDc0NyAzMi41MTYzQzExLjg0NTMgMzIuNTE2MyAxMy4wMTE4IDMyLjk4NzUgMTMuOTQxOCAzMy45MDU2QzE0Ljc4MjEgMzQuNzQyNSAxNS4xOSAzNS44OCAxNS4xOTgyIDM3LjM4MzFDMTQuNzkwMyAzNy4yOTM4IDE0LjM2NjEgMzcuMjA0NCAxMy45NDE4IDM3LjEzMTNDMTIuNzI2MyAzNi45MiAxMS40ODYzIDM2LjgyMjUgMTAuMjc4OSAzNi44MjI1QzguODUxMzIgMzYuODIyNSA3LjUyMTU4IDM2Ljk5MzEgNi4zMTQyMSAzNy4zMjYzQzUuMDc0MjEgMzcuNjY3NSAzLjk4OTIxIDM4LjE2MzEgMy4wODM2OCAzOC43ODg4QzIuMTQ1NTMgMzkuNDM4OCAxLjM5NSA0MC4yMjY5IDAuODU2NTc5IDQxLjEzNjlDMC4yODU1MjYgNDIuMDk1NiAwIDQzLjE1MTkgMCA0NC4yODEzQzAgNDUuMzYxOSAwLjIyMDI2MyA0Ni4zOTM4IDAuNjUyNjMyIDQ3LjMzNjNDMS4wODUgNDguMjg2OSAxLjcwNSA0OS4xMTU2IDIuNDg4MTYgNDkuODA2M0MzLjI1NSA1MC40ODA2IDQuMTQ0MjEgNTEuMDE2OSA1LjE0NzYzIDUxLjQwNjlDNi4xNTkyMSA1MS44MDUgNy4yNjA1MyA1MiA4LjQxODk1IDUyQzEwLjM2ODcgNTIgMTIuMjIwNSA1MS42MjYzIDEzLjkwOTIgNTAuOTAzMUMxNC41ODYzIDUwLjYxMDYgMTUuMjMwOCA1MC4yNjEzIDE1LjgxODIgNDkuODYzMUMxNS45NjUgNTAuMTU1NiAxNi4xNTI2IDUwLjQxNTYgMTYuMzgxMSA1MC42Njc1QzE2Ljk2MDMgNTEuMjkzMSAxNy43Njc5IDUxLjYzNDQgMTguNzcxMyA1MS42ODMxQzE5LjE3MTEgNTEuNjk5NCAxOS45NzA1IDUxLjY3NSAyMC40MTExIDUxLjU2OTRDMjEuMTYxNiA1MS4zOTA2IDIxLjYxODQgNTAuODIxOSAyMS42MTAzIDUwLjA0MTlWNDguNDU3NUMyMS42MjY2IDQ3LjY4NTYgMjEuMDg4MiA0Ny4wNjgxIDIwLjI5NjggNDYuOTIxOVoiIGZpbGw9IiMzRjQ5NTAiLz4KPHBhdGggZD0iTTUxLjAxOTUgMjcuNTExMkM1MC43MTc2IDI3LjUwMzEgNTAuMjQ0NSAyNy41MTEyIDQ5LjY4OTcgMjcuNTY4MUM0OS4xODQgMjcuNjA4NyA0OC42MjkyIDI3LjY5ODEgNDguMDQxOCAyNy44MkM0Ni40MTAzIDI4LjE2MTIgNDQuNzYyNCAyOC45MzMxIDQzLjQxNjMgMjkuOTg5NEM0My4yODU4IDMwLjA4NjkgNDMuMTYzNCAzMC4xOTI1IDQzLjA0MTEgMzAuMjk4MVYyOS42MDc1QzQzLjA0MTEgMjguNzcwNiA0Mi4zNDc2IDI4LjA4ODEgNDEuNDkxMSAyOC4wODgxSDM5LjU0OTVDMzguNjkyOSAyOC4wODgxIDM3Ljk5OTUgMjguNzcwNiAzNy45OTk1IDI5LjYwNzVMMzguMDA3NiA1MC4xMzk0QzM4LjAwNzYgNTAuOTc2MiAzOC43MDExIDUxLjY1ODcgMzkuNTU3NiA1MS42NTg3SDQxLjU4MDhDNDIuNDM3NCA1MS42NTg3IDQzLjEzMDggNTAuOTc2MiA0My4xMzA4IDUwLjEzOTRMNDMuMTIyNiAzNy43QzQzLjU3OTUgMzYuMzI2OSA0NC4zNDYzIDM1LjUxNDQgNDUuNTEyOSAzNC41ODgxQzQ2Ljk0ODcgMzMuNDQyNSA0OS4yNDExIDMyLjcxOTQgNTEuNDkyNiAzMi43MDMxQzUyLjMzMjkgMzIuNjk1IDUzLjAxIDMyLjAxMjUgNTMuMDEgMzEuMkw1My4wNDI2IDI5LjY3MjVDNTMuMDM0NSAyOC41MTA2IDUyLjEyOSAyNy41MzU2IDUxLjAxOTUgMjcuNTExMloiIGZpbGw9IiMzRjQ5NTAiLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF8xOTZfMTgwIj4KPHJlY3Qgd2lkdGg9IjEyNCIgaGVpZ2h0PSI1MiIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K" alt="Arco Resíduos" class="logo-cl">
+    </div>
+    <h1 class="hero-title">Relatório Mensal</h1>
+    <p class="hero-subtitle">Arco Resíduos — Google Ads</p>
+    <div class="hero-meta">
+      <span class="hero-badge">Outubro/2026</span>
+      <span class="hero-period">01/10/2026 a 31/10/2026</span>
+    </div>
+    <button class="btn-download" onclick="window.print()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      Download PDF
+    </button>
+  </div>
+</header>
+<main class="main">
+<section class="sec">
+<div class="sec-head">
+  <div class="sec-icon blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+  <h2 class="sec-title">Visão Geral</h2>
+</div>
+<div class="kpi-grid">
+<div class="kpi">
+  <div class="kpi-top"><span class="kpi-name">Cliques</span><span class="kpi-dot" style="background:#3b82f6"></span></div>
+  <div class="kpi-num">17</div>
+  <div class="kpi-bottom"><span class="badge badge-up"><svg viewBox="0 0 12 12"><path d="M6 2l4 5H2z" fill="currentColor"/></svg>+100,0%</span><span style="font-size:11px;color:#94a3b8">vs mês anterior</span></div>
+</div>
+<div class="kpi">
+  <div class="kpi-top"><span class="kpi-name">Impressões</span><span class="kpi-dot" style="background:#8b5cf6"></span></div>
+  <div class="kpi-num">139</div>
+  <div class="kpi-bottom"><span class="badge badge-up"><svg viewBox="0 0 12 12"><path d="M6 2l4 5H2z" fill="currentColor"/></svg>+100,0%</span><span style="font-size:11px;color:#94a3b8">vs mês anterior</span></div>
+</div>
+<div class="kpi">
+  <div class="kpi-top"><span class="kpi-name">CPC Médio</span><span class="kpi-dot" style="background:#f59e0b"></span></div>
+  <div class="kpi-num">R$ 3,36</div>
+  <div class="kpi-bottom"><span class="badge badge-down"><svg viewBox="0 0 12 12"><path d="M6 2l4 5H2z" fill="currentColor"/></svg>+100,0%</span><span style="font-size:11px;color:#94a3b8">vs mês anterior</span></div>
+</div>
+<div class="kpi">
+  <div class="kpi-top"><span class="kpi-name">CTR</span><span class="kpi-dot" style="background:#0ea5e9"></span></div>
+  <div class="kpi-num">12,23%</div>
+  <div class="kpi-bottom"><span class="badge badge-up"><svg viewBox="0 0 12 12"><path d="M6 2l4 5H2z" fill="currentColor"/></svg>+100,0%</span><span style="font-size:11px;color:#94a3b8">vs mês anterior</span></div>
+</div>
+<div class="kpi">
+  <div class="kpi-top"><span class="kpi-name">Custo Total</span><span class="kpi-dot" style="background:#ef4444"></span></div>
+  <div class="kpi-num">R$ 57,09</div>
+  <div class="kpi-bottom"><span class="badge badge-down"><svg viewBox="0 0 12 12"><path d="M6 2l4 5H2z" fill="currentColor"/></svg>+100,0%</span><span style="font-size:11px;color:#94a3b8">vs mês anterior</span></div>
+</div>
+<div class="kpi">
+  <div class="kpi-top"><span class="kpi-name">Conversões</span><span class="kpi-dot" style="background:#10b981"></span></div>
+  <div class="kpi-num">2</div>
+  <div class="kpi-bottom"><span class="badge badge-up"><svg viewBox="0 0 12 12"><path d="M6 2l4 5H2z" fill="currentColor"/></svg>+100,0%</span><span style="font-size:11px;color:#94a3b8">vs mês anterior</span></div>
+</div>
+</div>
+</section>
+<section class="sec">
+<div class="sec-head">
+  <div class="sec-icon purple"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg></div>
+  <h2 class="sec-title">Funil de Leads — Google Ads</h2>
+</div>
+<div class="funnel">
+  <div class="funnel-level fl-1">
+    <div class="fl-inner"><span class="fl-label">Impressões</span><span class="fl-value">139</span></div>
+  </div>
+  <div class="funnel-arrow"><span class="funnel-rate">12.2% CTR</span></div>
+  <div class="funnel-level fl-2">
+    <div class="fl-inner"><span class="fl-label">Cliques</span><span class="fl-value">17</span></div>
+  </div>
+  <div class="funnel-arrow"><span class="funnel-rate">11.8% Conv.</span></div>
+  <div class="funnel-level fl-3">
+    <div class="fl-inner"><span class="fl-label">Conversões (Leads)</span><span class="fl-value">2</span></div>
+  </div>
+</div>
+</section>
+<section class="sec">
+<div class="sec-head">
+  <div class="sec-icon sky"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg></div>
+  <h2 class="sec-title">Tipo de Dispositivo</h2>
+</div>
+<div class="split-layout">
+<div class="split-chart"><canvas id="chartDevice" height="260"></canvas></div>
+<div class="split-table">
+<table class="tbl"><thead><tr><th>Dispositivo</th><th>Cliques</th><th>CPC</th><th>Conv.</th><th>Custo</th></tr></thead><tbody>
+<tr><td class="td-label">Computadores</td><td>9</td><td>R$ 4,87</td><td>1</td><td>R$ 43,85</td></tr>
+<tr><td class="td-label">Celulares</td><td>8</td><td>R$ 1,65</td><td>1</td><td>R$ 13,24</td></tr>
+</tbody></table>
+</div>
+</div>
+<script>
+new Chart(document.getElementById("chartDevice"),{type:"doughnut",data:{labels:["Computadores","Celulares"],datasets:[{data:[9,8],backgroundColor:["#3b82f6","#8b5cf6","#f59e0b","#10b981","#ef4444"],borderWidth:0,borderRadius:4,hoverOffset:8}]},options:{responsive:true,cutout:"65%",plugins:{legend:{position:"bottom",labels:{padding:16,usePointStyle:true,pointStyle:"circle",font:{size:12,family:"Inter"}}}}}});
+</script>
+</section>
+<section class="sec">
+<div class="sec-head">
+  <div class="sec-icon amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+  <h2 class="sec-title">Desempenho por Dia da Semana</h2>
+</div>
+<div class="chart-wrap"><canvas id="chartSemana"></canvas></div>
+<script>
+new Chart(document.getElementById("chartSemana"),{type:"bar",data:{labels:["Segunda","Terca","Quarta","Quinta","Sexta","Sabado","Domingo"],datasets:[{label:"Cliques",data:[0,0,0,7,8,2,0],backgroundColor:"#3b82f6",borderRadius:6,borderSkipped:false},{label:"Conversões",data:[0,0,0,1,0,1,0],backgroundColor:"#10b981",borderRadius:6,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:true,aspectRatio:window.innerWidth<=768?1.2:2.2,interaction:{intersect:false,mode:"index"},plugins:{legend:{position:"top",labels:{usePointStyle:true,pointStyle:"circle",padding:20,font:{size:12,family:"Inter"}}}},scales:{x:{grid:{display:false},ticks:{font:{size:12,family:"Inter"}}},y:{beginAtZero:true,grid:{color:"#f1f5f9"},ticks:{font:{size:11,family:"Inter"}}}}}});
+</script>
+</section>
+<section class="sec">
+<div class="sec-head">
+  <div class="sec-icon rose"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+  <h2 class="sec-title">Desempenho por Cidade</h2>
+</div>
+<div class="chart-wrap"><canvas id="chartCidades"></canvas></div>
+<script>
+new Chart(document.getElementById("chartCidades"),{type:"bar",data:{labels:["Porto Alegre","Viamao"],datasets:[{label:"Cliques",data:[17,0],backgroundColor:"#3b82f6",borderRadius:6,borderSkipped:false},{label:"Conversões",data:[2,0],backgroundColor:"#10b981",borderRadius:6,borderSkipped:false}]},options:{indexAxis:"y",responsive:true,maintainAspectRatio:true,aspectRatio:1.8,plugins:{legend:{position:"top",labels:{usePointStyle:true,pointStyle:"circle",padding:20,font:{size:12,family:"Inter"}}}},scales:{x:{beginAtZero:true,grid:{color:"#f1f5f9"},ticks:{font:{size:11,family:"Inter"}}},y:{grid:{display:false},ticks:{font:{size:12,family:"Inter"}}}}}});
+</script>
+<div class="table-wrap">
+<table class="tbl"><thead><tr><th>Cidade</th><th>Impressões</th><th>Cliques</th><th>CPC</th><th>Custo</th><th>Conv.</th></tr></thead><tbody>
+<tr><td class="td-label">Porto Alegre</td><td>138</td><td>17</td><td>R$ 3,36</td><td>R$ 57,09</td><td>2</td></tr>
+<tr><td class="td-label">Viamao</td><td>1</td><td>0</td><td>R$ 0,00</td><td>R$ 0,00</td><td>0</td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="sec">
+<div class="sec-head">
+  <div class="sec-icon slate"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+  <h2 class="sec-title">Grupos de Anúncio</h2>
+</div>
+<div class="table-wrap">
+<table class="tbl"><thead><tr><th>Grupo</th><th>Impr.</th><th>Cliques</th><th>% Impr.</th><th>% Topo</th><th>CPC</th><th>Custo</th><th>Conv.</th></tr></thead><tbody>
+<tr><td class="td-label">Coleta de Resíduos</td><td>118</td><td>13</td><td>36,14%</td><td>22,75%</td><td>R$ 2,54</td><td>R$ 33,07</td><td>2</td></tr>
+<tr><td class="td-label">Coleta de Lixo</td><td>21</td><td>4</td><td>44,12%</td><td>35,29%</td><td>R$ 6,01</td><td>R$ 24,02</td><td>0</td></tr>
+<tr><td class="td-label">Bares e Restaurantes</td><td>0</td><td>0</td><td>0,00%</td><td>0,00%</td><td>R$ 0,00</td><td>R$ 0,00</td><td>0</td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="sec">
+<div class="sec-head">
+  <div class="sec-icon blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
+  <h2 class="sec-title">Principais Palavras-Chave</h2>
+</div>
+<div class="table-wrap">
+<table class="tbl"><thead><tr><th>Palavra-Chave</th><th>Tipo</th><th>Impr.</th><th>Cliques</th><th>CPC</th><th>% Impr.</th><th>Custo</th><th>Conv.</th></tr></thead><tbody>
+<tr><td class="td-label">empresa de gerenciamento de resíduos</td><td><span class="match-badge">Frase</span></td><td>31</td><td>2</td><td>R$ 0,87</td><td>36,00%</td><td>R$ 1,74</td><td>0</td></tr>
+<tr><td class="td-label">empresa de coleta de resíduos</td><td><span class="match-badge">Frase</span></td><td>26</td><td>4</td><td>R$ 4,58</td><td>30,00%</td><td>R$ 18,34</td><td>1</td></tr>
+<tr><td class="td-label">empresa de coleta de lixo</td><td><span class="match-badge">Frase</span></td><td>21</td><td>1</td><td>R$ 1,94</td><td>40,74%</td><td>R$ 1,94</td><td>0</td></tr>
+</tbody></table>
+</div>
+</section>
+<section class="sec">
+<div class="sec-head">
+  <div class="sec-icon green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></div>
+  <h2 class="sec-title">Conclusão e Análise Estratégica</h2>
+</div>
+<div class="conclusao">
+<h4>O Que Aconteceu (Fatos e Números)</h4>
+
+<p>Iniciamos a campanha de pesquisa para a Arco Resíduos no dia 29 de outubro, e em apenas dois dias de operação geramos resultados mensuráveis. Durante o mês, alcançamos 139 pessoas através de buscas no Google, que resultaram em 17 cliques no seu anúncio.</p>
+
+<p>Desses 17 cliques, conseguimos gerar 2 leads qualificados, o que representa uma taxa de conversão de 11,76%. O investimento total foi de R$ 57,09, resultando em um custo de R$ 28,54 por lead captado.</p>
+
+<p>Quanto à divisão por dispositivo, a performance se distribuiu de forma equilibrada entre computadores e celulares, com 9 cliques e 1 lead em computadores, e 8 cliques e 1 lead em dispositivos móveis.</p>
+
+<p>No aspecto de palavras-chave, a expressão "empresa de coleta de resíduos" foi a que melhor performou, gerando 4 cliques e 1 lead. Identificamos também alguns termos fora do escopo do negócio (como "geladeiras") que foram negativados para evitar desperdício de orçamento.</p>
+
+<h4>Análise Estratégica</h4>
+
+<p>A campanha iniciou com uma estrutura bem definida e ajustes rápidos já nos primeiros dias. A taxa de conversão de 11,76% é bastante sólida para uma campanha em fase inicial, indicando que o público alcançado está realmente interessado nos serviços de resíduos oferecidos pela Arco.</p>
+
+<p>Alguns pontos importantes a considerar:</p>
+
+<ul>
+<li><strong>Custo por lead competitivo:</strong> R$ 28,54 por lead é um custo eficiente para o segmento de resíduos, onde o valor de cada contato qualificado tende a ser significativo</li>
+<li><strong>Relevância das palavras-chave:</strong> As buscas que geraram leads estão relacionadas diretamente aos serviços de coleta, o que indica que estamos falando com o público certo</li>
+<li><strong>Equilíbrio entre dispositivos:</strong> A distribuição similar entre computadores e celulares mostra que o público da Arco busca esses serviços em ambas as plataformas, mantendo a campanha inclusiva</li>
+<li><strong>Otimização proativa:</strong> As ações de filtragem de termos irrelevantes nos primeiros dias ajudaram a manter o orçamento focado em buscas de qualidade</li>
+</ul>
+
+<p>A campanha está em um estágio promissor com indicadores que sugerem uma boa adesão inicial. O próximo período será crucial para avaliar se os leads captados estão gerando oportunidades comerciais concretas, informação que dependerá do seu time de vendas compartilhar conosco.</p>
+</div>
+</section>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">ADS FLOW Produtos Digitais LTDA</div>
+    <div class="footer-meta">Relatório gerado automaticamente em 04/11/2026 09:03</div>
+  </div>
+</footer>
+<script>
+window.addEventListener("beforeprint",function(){document.querySelectorAll("canvas").forEach(function(c){var i=new Image();i.src=c.toDataURL("image/png");i.style.width="100%";i.className="print-img";c.parentNode.insertBefore(i,c);c.style.display="none"})});
+window.addEventListener("afterprint",function(){document.querySelectorAll(".print-img").forEach(function(i){i.remove()});document.querySelectorAll("canvas").forEach(function(c){c.style.display=""})});
+</script>
+</body>
+</html>
