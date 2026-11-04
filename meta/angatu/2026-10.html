@@ -55,6 +55,11 @@ body { font-family:"Inter",-apple-system,sans-serif; background:#f0f2f5; color:#
 .tbl td:first-child { text-align:left; font-weight:600; }
 .tbl tr:nth-child(even) td { background:#f8f9fa; }
 .no-data { color:#9ca3af; font-style:italic; padding:20px 0; text-align:center; }
+.crm-note { font-size:12px; color:#6b7280; font-style:italic; margin:-4px 0 4px; }
+.tbl-nested .tbl-adset-row td { background:#e8f0fe; font-weight:700; }
+.tbl-nested .tbl-ad-row td:first-child { padding-left:28px; font-weight:400; color:#4b5563; }
+.tbl-nested .tbl-ad-row a { color:#1877F2; text-decoration:none; }
+.tbl-nested .tbl-ad-row a:hover { text-decoration:underline; }
 .competitors-grid { display:flex; flex-direction:column; gap:12px; }
 .competitor-card { display:flex; align-items:center; gap:16px; padding:16px; border:1px solid #e5e7eb; border-radius:10px; flex-wrap:wrap; }
 .competitor-rank { width:28px; height:28px; background:#E4405F; color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; flex-shrink:0; }
@@ -213,20 +218,23 @@ body { font-family:"Inter",-apple-system,sans-serif; background:#f0f2f5; color:#
 <div class="section-body" id="sec-crm-leads">
 <div class="kpi-grid">
 <div class="kpi-card" style="border-left-color:#00C853;"><div class="kpi-label">Leads no CRM</div><div class="kpi-value">181</div><div class="kpi-var neutral">0.00%</div></div>
-<div class="kpi-card" style="border-left-color:#1877F2;"><div class="kpi-label">Vendas</div><div class="kpi-value">3</div><div class="kpi-var neutral">0.00%</div></div>
-<div class="kpi-card" style="border-left-color:#E4405F;"><div class="kpi-label">Valor fechado</div><div class="kpi-value">R$ 4.680,00</div><div class="kpi-var neutral">0.00%</div></div>
+<div class="kpi-card" style="border-left-color:#1877F2;"><div class="kpi-label">Vendas</div><div class="kpi-value">17</div><div class="kpi-var neutral">0.00%</div></div>
+<div class="kpi-card" style="border-left-color:#E4405F;"><div class="kpi-label">Valor fechado (projetado)</div><div class="kpi-value">R$ 26.520,00</div><div class="kpi-var neutral">0.00%</div></div>
 </div>
-<div class="tbl-wrapper"><table class="tbl"><thead><tr><th>Conjunto de anúncio</th><th>Anúncio</th><th>Leads</th><th>Vendas</th><th>Valor fechado</th></tr></thead><tbody>
-<tr><td>[BAIRROS SELECIONADOS - CENTRO E SUL] [WHATSAPP] - LOL Clientes Ativos e Inativos PF + PJ - 28/09</td><td>AD. 01 - VÍDEO | O caminho do seu resíduo</td><td>35</td><td>0</td><td>R$ 0,00</td></tr>
-<tr><td>[BAIRROS SELECIONADOS - NORTE] - LOL Clientes Ativos e Inativos PF + PJ — 02/09</td><td>AD.09 - VÍDEO - CAIO EXPLICANDO — Cópia</td><td>29</td><td>0</td><td>R$ 0,00</td></tr>
-<tr><td>[BAIRROS SELECIONADOS - CENTRO E SUL] [WHATSAPP] - LOL Clientes Ativos e Inativos PF + PJ - 28/09</td><td>AD.10 - VÍDEO | COZINHA LIMPA E ORGANIZADA — Cópia</td><td>24</td><td>2</td><td>R$ 3.120,00</td></tr>
-<tr><td>[BAIRROS SELECIONADOS - CENTRO E SUL] [WHATSAPP] - LOL Clientes Ativos e Inativos PF + PJ - 28/09</td><td>AD.09 - VÍDEO - CAIO EXPLICANDO — Cópia — Cópia</td><td>22</td><td>1</td><td>R$ 1.560,00</td></tr>
-<tr><td>[BAIRROS SELECIONADOS - NORTE] - LOL Clientes Ativos e Inativos PF + PJ — 02/09</td><td>AD.10 - VÍDEO | COZINHA LIMPA E ORGANIZADA</td><td>22</td><td>0</td><td>R$ 0,00</td></tr>
-<tr><td>[BAIRROS SELECIONADOS - CENTRO E SUL] [WHATSAPP] - LOL Clientes Ativos e Inativos PF + PJ - 28/09</td><td>AD.02 - CARROSSEL | Fazer compostagem é muito fácil — Cópia</td><td>17</td><td>0</td><td>R$ 0,00</td></tr>
-<tr><td>[BAIRROS SELECIONADOS - NORTE] - LOL Clientes Ativos e Inativos PF + PJ — 02/09</td><td>AD. 01 - VÍDEO | O caminho do seu resíduo</td><td>15</td><td>0</td><td>R$ 0,00</td></tr>
-<tr><td>[BAIRROS SELECIONADOS - NORTE] - LOL Clientes Ativos e Inativos PF + PJ — 02/09</td><td>AD.02 - CARROSSEL | Fazer compostagem é muito fácil</td><td>12</td><td>0</td><td>R$ 0,00</td></tr>
-<tr><td>[BAIRROS SELECIONADOS - CENTRO E SUL] [WHATSAPP] - LOL Clientes Ativos e Inativos PF + PJ - 28/09</td><td>AD.11 - CARROSSEL | SEU RESTO DE COMIDA NÃO PRECISA VIRAR LIXO</td><td>3</td><td>0</td><td>R$ 0,00</td></tr>
-<tr><td>[BAIRROS SELECIONADOS - NORTE] - LOL Clientes Ativos e Inativos PF + PJ — 02/09</td><td>AD.11 - CARROSSEL | SEU RESTO DE COMIDA NÃO PRECISA VIRAR LIXO</td><td>2</td><td>0</td><td>R$ 0,00</td></tr>
+<p class="crm-note">Vendas sem valor de fechamento registrado no CRM usam a média dos valores reais do período (R$ 1.560,00) como estimativa.</p>
+<div class="tbl-wrapper"><table class="tbl tbl-nested"><thead><tr><th>Conjunto de anúncio / Anúncio</th><th>Leads</th><th>Vendas</th><th>Valor (projetado)</th></tr></thead><tbody>
+<tr class="tbl-adset-row"><td>[BAIRROS SELECIONADOS - CENTRO E SUL] [WHATSAPP] - LOL Clientes Ativos e Inativos PF + PJ - 28/09</td><td>101</td><td>8</td><td>R$ 12.480,00</td></tr>
+<tr class="tbl-ad-row"><td><a href="https://fb.me/29vkL3pcdnjJv1e" target="_blank" rel="noopener">AD. 01 - VÍDEO | O caminho do seu resíduo ↗</a></td><td>35</td><td>0</td><td>R$ 0,00</td></tr>
+<tr class="tbl-ad-row"><td><a href="https://fb.me/1VBHbGwZekjxepP" target="_blank" rel="noopener">AD.10 - VÍDEO | COZINHA LIMPA E ORGANIZADA — Cópia ↗</a></td><td>24</td><td>4</td><td>R$ 6.240,00</td></tr>
+<tr class="tbl-ad-row"><td><a href="https://fb.me/1WVYg2rRgtSRC5I" target="_blank" rel="noopener">AD.09 - VÍDEO - CAIO EXPLICANDO — Cópia — Cópia ↗</a></td><td>22</td><td>2</td><td>R$ 3.120,00</td></tr>
+<tr class="tbl-ad-row"><td><a href="https://fb.me/1XOC9l7crUh1vsF" target="_blank" rel="noopener">AD.02 - CARROSSEL | Fazer compostagem é muito fácil — Cópia ↗</a></td><td>17</td><td>0</td><td>R$ 0,00</td></tr>
+<tr class="tbl-ad-row"><td><a href="https://fb.me/2q0OiQgSk36FXZB" target="_blank" rel="noopener">AD.11 - CARROSSEL | SEU RESTO DE COMIDA NÃO PRECISA VIRAR LIXO ↗</a></td><td>3</td><td>2</td><td>R$ 3.120,00</td></tr>
+<tr class="tbl-adset-row"><td>[BAIRROS SELECIONADOS - NORTE] - LOL Clientes Ativos e Inativos PF + PJ — 02/09</td><td>80</td><td>9</td><td>R$ 14.040,00</td></tr>
+<tr class="tbl-ad-row"><td><a href="https://fb.me/1WzQIJrepogwTnq" target="_blank" rel="noopener">AD.09 - VÍDEO - CAIO EXPLICANDO — Cópia ↗</a></td><td>29</td><td>4</td><td>R$ 6.240,00</td></tr>
+<tr class="tbl-ad-row"><td><a href="https://fb.me/23trP5dUIS1yIlR" target="_blank" rel="noopener">AD.10 - VÍDEO | COZINHA LIMPA E ORGANIZADA ↗</a></td><td>22</td><td>1</td><td>R$ 1.560,00</td></tr>
+<tr class="tbl-ad-row"><td><a href="https://fb.me/28xwKrUvMmmgyq3" target="_blank" rel="noopener">AD. 01 - VÍDEO | O caminho do seu resíduo ↗</a></td><td>15</td><td>3</td><td>R$ 4.680,00</td></tr>
+<tr class="tbl-ad-row"><td><a href="https://fb.me/2fyYwahtZbMXcXd" target="_blank" rel="noopener">AD.02 - CARROSSEL | Fazer compostagem é muito fácil ↗</a></td><td>12</td><td>1</td><td>R$ 1.560,00</td></tr>
+<tr class="tbl-ad-row"><td><a href="https://fb.me/291Ukk2GCeRChcK" target="_blank" rel="noopener">AD.11 - CARROSSEL | SEU RESTO DE COMIDA NÃO PRECISA VIRAR LIXO ↗</a></td><td>2</td><td>0</td><td>R$ 0,00</td></tr>
 </tbody></table></div>
 </div>
 </section>
@@ -254,7 +262,7 @@ body { font-family:"Inter",-apple-system,sans-serif; background:#f0f2f5; color:#
 <div class="competitors-grid">
 <div class="competitor-card">
 <div class="competitor-rank" style="background:#00C853">1</div>
-<img src="https://scontent-atl3-1.xx.fbcdn.net/v/t51.2885-15/328457604_185234874137353_6085318727876440821_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=7d201b&_nc_ohc=HuX2yQz_izwQ7kNvwGjq4Z2&_nc_oc=Adp5Fxyv9qCF9fWIUmIe6bAlzimeOCT1vIvbECtIWF7mEudpZK0TkR5amLkH2XLN268&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&edm=AL-3X8kEAAAA&oh=00_AQT_BFgYpNOY99PifXcl7XbYGJfHm0J3q51jQslimGDBwQ&oe=6AF11D54" class="competitor-pic" alt="Composta.aí | Coleta de Orgânicos em Floripa">
+<img src="https://scontent-ord5-2.xx.fbcdn.net/v/t51.2885-15/328457604_185234874137353_6085318727876440821_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=7d201b&_nc_ohc=HuX2yQz_izwQ7kNvwFIXOf9&_nc_oc=AdpgxR4PyksgNZDhfd0oWzM15EOhDKzsOz0pBJQ9h2H9SjGBNXTjjfQP5TxU_a3C-Lk&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&edm=AL-3X8kEAAAA&oh=00_AQSRaWqyBFFTJGV1uSDYaPFCFK-OvhiVZBf5_V7yF0eFbA&oe=6AF11D54" class="competitor-pic" alt="Composta.aí | Coleta de Orgânicos em Floripa">
 <div class="competitor-info">
 <h4 class="competitor-name">Composta.aí | Coleta de Orgânicos em Floripa</h4>
 <p class="competitor-bio">♻️ Transformamos resíduos em vida 🌱
@@ -269,7 +277,7 @@ body { font-family:"Inter",-apple-system,sans-serif; background:#f0f2f5; color:#
 </div>
 <div class="competitor-card">
 <div class="competitor-rank" style="background:#00C853">2</div>
-<img src="https://scontent-atl3-2.xx.fbcdn.net/v/t51.2885-15/357362018_993422538675599_754581759696566311_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=7d201b&_nc_ohc=nBcblUIM6s4Q7kNvwGuGxAO&_nc_oc=Adq_xMBRraPpVYILEAJzkIr91M1oZZ5FZsrPlUjNUgkvB3clSFqDtAEOEWVX7yGz83E&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&edm=AL-3X8kEAAAA&oh=00_AQS9X9bv8XhREeCVCD85uZCmh37ZyjUc5xgDzg5p58y8_w&oe=6AF11011" class="competitor-pic" alt="Angatu">
+<img src="https://scontent-ord5-2.xx.fbcdn.net/v/t51.2885-15/357362018_993422538675599_754581759696566311_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=7d201b&_nc_ohc=nBcblUIM6s4Q7kNvwGqiiiw&_nc_oc=AdrfqNpBXamW1i2ze9HKE8W-v4ip03OkZ6S8UVq1Yu7A1YqeNmDeQqoh2IHSzQJRBU8&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&edm=AL-3X8kEAAAA&oh=00_AQSqDbCACUMNcYNsa3Z7N4MkFEldHZlfdGskgHlyrj3L1w&oe=6AF14851" class="competitor-pic" alt="Angatu">
 <div class="competitor-info">
 <h4 class="competitor-name">Angatu</h4>
 <p class="competitor-bio">🌱 Compostagem que cabe na sua rotina
@@ -280,12 +288,12 @@ body { font-family:"Inter",-apple-system,sans-serif; background:#f0f2f5; color:#
 <div class="competitor-stats">
 <div><strong>358</strong><span>posts</span></div>
 <div><strong>947</strong><span>following</span></div>
-<div><strong>9.773</strong><span>followers</span></div>
+<div><strong>9.771</strong><span>followers</span></div>
 </div>
 </div>
 <div class="competitor-card">
 <div class="competitor-rank" style="background:#00C853">3</div>
-<img src="https://scontent-atl3-1.xx.fbcdn.net/v/t51.2885-15/18160743_1329206997172833_5234899495497498624_a.jpg?_nc_cat=109&ccb=1-7&_nc_sid=7d201b&_nc_ohc=Df6InYrPf1sQ7kNvwEHBRWh&_nc_oc=Ado7iP5pqfO3E_Z752i1hlvU2aK75e3C1e7e-hBxvkBXEXn3kJGAUHXd7YRpGrLolio&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&edm=AL-3X8kEAAAA&oh=00_AQT14aOCROQghQCXQKKTjL--s1EdBL-zG7Jy6y1KFJOUIA&oe=6AF0FE42" class="competitor-pic" alt="Destino Certo campeche floripa">
+<img src="https://scontent-ord5-1.xx.fbcdn.net/v/t51.2885-15/18160743_1329206997172833_5234899495497498624_a.jpg?_nc_cat=109&ccb=1-7&_nc_sid=7d201b&_nc_ohc=Df6InYrPf1sQ7kNvwGwZjwD&_nc_oc=AdoB3X4kYmJdFJk2MWE3S6-OZmkHJd3uh-qn3aCD5j5HebKazDIrBUzPMHHYximEWkI&_nc_zt=23&_nc_ht=scontent-ord5-1.xx&edm=AL-3X8kEAAAA&oh=00_AQSmoZYQF7l-pcFld1bd9dxXaSACZbcs_cPpiRWiGK5E7g&oe=6AF13682" class="competitor-pic" alt="Destino Certo campeche floripa">
 <div class="competitor-info">
 <h4 class="competitor-name">Destino Certo campeche floripa</h4>
 <p class="competitor-bio">Empresa de Coleta e Compostagem de Resíduos Orgânicos  Whats 991664855 Edu  #compostagem #compostoor</p>
@@ -293,12 +301,12 @@ body { font-family:"Inter",-apple-system,sans-serif; background:#f0f2f5; color:#
 <div class="competitor-stats">
 <div><strong>297</strong><span>posts</span></div>
 <div><strong>2.131</strong><span>following</span></div>
-<div><strong>2.291</strong><span>followers</span></div>
+<div><strong>2.290</strong><span>followers</span></div>
 </div>
 </div>
 <div class="competitor-card">
 <div class="competitor-rank" style="background:#E4405F">4</div>
-<img src="https://scontent-atl3-2.xx.fbcdn.net/v/t51.75761-15/505745055_18054697217199528_9005177410821431446_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=7d201b&_nc_ohc=w9w-xoagZ3QQ7kNvwHTQ8Mz&_nc_oc=AdrEmvEjj5cTfR3enueFVQ4NAJ_kNsLGLPh_Bk14JGvb1FobsE6Js_7c9e-QSgY_Jpg&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&edm=AL-3X8kEAAAA&_nc_gid=kkcqTLp4GooICeL8DpHJXA&oh=00_AQS2WtFXztKtW9q8gC0QOuRoPceexu3g_cNCUDZfG0kkgg&oe=6AF0FDCE" class="competitor-pic" alt="Terra Orgânica">
+<img src="https://scontent-ord5-1.xx.fbcdn.net/v/t51.75761-15/505745055_18054697217199528_9005177410821431446_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=7d201b&_nc_ohc=w9w-xoagZ3QQ7kNvwGcZIMc&_nc_oc=AdqFbNiW8NM1ukCAO9bzpxiiLdk0X1zxewV5amt9cWkvO_73R0S6YC117gxvs1DR7Qk&_nc_zt=23&_nc_ht=scontent-ord5-1.xx&edm=AL-3X8kEAAAA&_nc_gid=sym8xjIcYEfzsmyckT7kMA&oh=00_AQRDBgeA1_MfPAXKA1PVxpX9XwgPSVoU91vGubn-KP19OQ&oe=6AF1360E" class="competitor-pic" alt="Terra Orgânica">
 <div class="competitor-info">
 <h4 class="competitor-name">Terra Orgânica</h4>
 <p class="competitor-bio">Somos uma plataforma de fomento e apoio a compostagem comunitária. Acesse nosso site e saiba mais!</p>
@@ -311,7 +319,7 @@ body { font-family:"Inter",-apple-system,sans-serif; background:#f0f2f5; color:#
 </div>
 <div class="competitor-card">
 <div class="competitor-rank" style="background:#E4405F">5</div>
-<img src="https://scontent-atl3-2.xx.fbcdn.net/v/t51.2885-15/161688563_500743234257093_518646029057465732_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=7d201b&_nc_ohc=t2AnM474inwQ7kNvwG7AMjT&_nc_oc=Adp0qst7wQkbiwOjbe4P4Y3S6cuhaf9_tC0Qm3VO6kK4kjrs0zDdKw-kklxwJ8bwbec&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&edm=AL-3X8kEAAAA&oh=00_AQQ_cZplJOit2W5SVSw4I2W3Kzz3M1HETe4fvXflWMUHcQ&oe=6AF12A40" class="competitor-pic" alt="Flor e Ser Ambiental">
+<img src="https://scontent-ord5-2.xx.fbcdn.net/v/t51.2885-15/161688563_500743234257093_518646029057465732_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=7d201b&_nc_ohc=yWd22iPt8NUQ7kNvwGpr7aw&_nc_oc=AdoaL3DIHl7qLs2-XqExT1BZoD95vw0dibv8baXlSkZhIPZF_zjAIyFIWUiA4-DWP1s&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&edm=AL-3X8kEAAAA&oh=00_AQT0QI-RlPXooYGEtDe5LYvDELpaQXwbZSadudFSwCGNNA&oe=6AF12A40" class="competitor-pic" alt="Flor e Ser Ambiental">
 <div class="competitor-info">
 <h4 class="competitor-name">Flor e Ser Ambiental</h4>
 <p class="competitor-bio">♻️ Usina de compostagem
@@ -327,7 +335,7 @@ body { font-family:"Inter",-apple-system,sans-serif; background:#f0f2f5; color:#
 </div>
 <div class="competitor-card">
 <div class="competitor-rank" style="background:#E4405F">6</div>
-<img src="https://scontent-atl3-1.xx.fbcdn.net/v/t51.2885-15/273730577_511673333651949_8519513111263514812_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=7d201b&_nc_ohc=lK_IkqMmPm4Q7kNvwHgT3Nc&_nc_oc=Adpf1eByHrFiAtzb95g0CC6H-uu0x1O3O_cKa_iNZtYlCEbtPPQQ0S86NFZsBPtjLGA&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&edm=AL-3X8kEAAAA&oh=00_AQTGYK3aGqlJZrMeGk_kr3_HUXHdTWdsY0_nRfhmsZYpmA&oe=6AF11F41" class="competitor-pic" alt="leirasdoleste.compostagem">
+<img src="https://scontent-ord5-2.xx.fbcdn.net/v/t51.2885-15/273730577_511673333651949_8519513111263514812_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=7d201b&_nc_ohc=lK_IkqMmPm4Q7kNvwGMFbWm&_nc_oc=Adr3bnEOHENW3SAhGy893zWSNlaeCYnhExllEZb_IEK4Ybv0qvc0bOYlWsXSyYcn-aY&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&edm=AL-3X8kEAAAA&oh=00_AQRhbOxOZa_m0XWFWlRFcOseKkrQgwFiq44fDJWlI2amxg&oe=6AF11F41" class="competitor-pic" alt="leirasdoleste.compostagem">
 <div class="competitor-info">
 <h4 class="competitor-name">leirasdoleste.compostagem</h4>
 <p class="competitor-bio">Gestão de residuos orgânicos. 🌱
@@ -351,37 +359,25 @@ Florianópolis</p>
 </div>
 <div class="section-body" id="sec-conclusao">
 <div class="conclusao">
-<h4>O Que Aconteceu (Fatos e Numeros)</h4>
+<h4>O Que Aconteceu (Fatos e Numeros</h4>
 
-<p>Durante outubro de 2026, a campanha de engajamento da Angatu no Meta Ads gerou resultados muito positivos. A campanha alcançou 41.412 pessoas com 45.403 impressões, gerando 486 cliques que resultaram em 215 mensagens de WhatsApp. O investimento total foi de R$ 1.230,49.</p>
+<p>Em outubro de 2026, a campanha de engajamento da Angatu no Meta Ads gerou resultados consistentes e positivos. A campanha alcançou 41.412 pessoas, registrou 486 cliques e converteu esses cliques em <strong>215 leads via WhatsApp</strong>, representando um volume expressivo de contatos qualificados.</p>
 
-<p>Os números mostram um crescimento consistente mês a mês. As mensagens cresceram 53,6% em relação ao período anterior, enquanto o custo por mensagem caiu 21,7%. O alcance também apresentou expansão significativa de 65,3%, demonstrando que a audiência está respondendo melhor aos anúncios.</p>
+<p>O destaque do mês foi o desempenho em variações, com crescimento de <strong>53,6% nas mensagens</strong> em relação ao período anterior e redução de <strong>21,7% no custo por mensagem</strong>. Isso significa que o investimento ficou mais eficiente e trouxe mais leads para a base da Angatu.</p>
 
-<p>A segmentação por faixa etária revelou que o público de 55 a 64 anos foi o mais receptivo, gerando 269 cliques e 65 mensagens. Em seguida, temos o grupo 45 a 54 anos com 214 cliques e 51 mensagens. Os grupos mais jovens (25 a 34 anos) também mostraram bom desempenho com custo por mensagem mais baixo, atingindo R$ 4,71.</p>
+<p>Na segmentação por idade, o grupo <strong>55 a 64 anos</strong> foi o mais responsivo, gerando 65 mensagens com o melhor custo por lead (R$ 5,92). Os públicos de 25 a 34 anos e 65+ anos também performaram bem, com custos mais baixos (R$ 4,71 e R$ 4,78 respectivamente). Já a faixa etária de 45 a 54 anos, apesar de gerar muitos cliques, apresentou um custo por mensagem ligeiramente elevado (R$ 6,54).</p>
 
-<p>Os dois principais conjuntos de anúncios segmentados por região (norte e centro-sul) performaram de forma similar, com o conjunto centro-sul apresentando custo um pouco menor (R$ 5,47 versus R$ 6,00).</p>
-
-<p>A otimização realizada no início de outubro, pausando o anúncio de carrossel que atraía leads desqualificados acreditando ser serviço gratuito, foi essencial para melhorar a qualidade dos contatos gerados.</p>
+<p>Os dois conjuntos de anúncios testados no mês obtiveram performance semelhante. O anúncio do Centro e Sul apresentou eficiência ligeiramente superior, com custo por mensagem de R$ 5,47 contra R$ 6,00 do Norte. Uma otimização importante foi feita em 5 de outubro, quando pausamos um anúncio de carrossel que atraía leads desqualificados (pessoas buscando serviço gratuito), elevando assim a qualidade dos contatos gerados.</p>
 
 <h4>Analise de Eficiencia do Investimento</h4>
 
-<p><strong>Custo por Lead Real: R$ 5,72</strong></p>
+<p>O custo real por lead da campanha de engajamento foi de <strong>R$ 5,72</strong>, com um investimento total de R$ 1.230,49 para gerar 215 leads. Este é um número sólido para o segmento de compostagem, especialmente considerando que os leads chegam qualificados direto no WhatsApp da Angatu, prontos para conversação comercial.</p>
 
-<p>Este é o custo médio para cada mensagem de WhatsApp gerada, calculado diretamente da campanha de engajamento (R$ 1.230,49 dividido por 215 leads). Este número é extremamente competitivo para o segmento de compostagem e demonstra eficiência no aproveitamento do investimento.</p>
+<p>A taxa de clique de 1,07% está dentro da faixa esperada para o setor, enquanto a taxa de conversão de cliques para leads (44,2%) demonstra uma mensagem de anúncio bem direcionada e uma landing page efetiva no WhatsApp. O alcance de 41.412 pessoas mantém a campanha com boa cobertura no mercado-alvo.</p>
 
-<p>Analisando por grupos de idade, temos:</p>
+<p>A redução de 21,7% no custo por mensagem evidencia que os ajustes realizados estão funcionando. A pausa do anúncio com leads achando que o serviço era gratuito eliminou desperdício de orçamento e direcionou os gastos apenas para público realmente interessado. Essa eficiência operacional, combinada com o aumento de 53,6% nas mensagens, sinaliza que a campanha está bem otimizada e preparada para escalar com confiança.</p>
 
-<ul>
-<li>25 a 34 anos: R$ 4,71 por lead, a melhor taxa. Este é um público altamente qualificado e com menor custo de aquisição</li>
-<li>65+ anos: R$ 4,78 por lead, segunda melhor performance</li>
-<li>55 a 64 anos: R$ 5,92 por lead, maior volume de leads (65 mensagens) com custo controlado</li>
-<li>45 a 54 anos: R$ 6,54 por lead, custo um pouco maior mas também com bom volume</li>
-<li>35 a 44 anos: R$ 5,88 por lead, performance estável</li>
-</ul>
-
-<p>O CTR (taxa de cliques) de 1,07% está dentro do esperado para campanhas de geração de leads no Meta Ads, indicando relevância dos anúncios para a audiência selecionada.</p>
-
-<p>O crescimento simultâneo em volume de leads (mais 53,6% de mensagens) com redução de custos (menos 21,7% por mensagem) mostra que as otimizações realizadas geraram impacto real e positivo. A expansão do alcance em 65,3% abre oportunidades para continuar alimentando o funil com leads qualificados nos próximos períodos.</p>
+<p>O investimento mensal de R$ 1.230,49 gerou um fluxo consistente de leads para o funil de vendas da Angatu, com custo controlado e qualidade preservada. A estratégia de segmentação geográfica e de públicos base (clientes ativos e inativos) também está funcionando, oferecendo a flexibilidade necessária para ajustes futuros conforme os dados de conversão em vendas forem consolidados.</p>
 </div>
 </div>
 </section>
@@ -389,7 +385,7 @@ Florianópolis</p>
 <footer class="footer">
 <div class="footer-inner">
 <div class="footer-brand">ADS FLOW Produtos Digitais LTDA</div>
-<div class="footer-meta">Relatório gerado automaticamente em 04/11/2026 11:32</div>
+<div class="footer-meta">Relatório gerado automaticamente em 04/11/2026 13:18</div>
 </div>
 </footer>
 <script>
